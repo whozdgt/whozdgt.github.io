@@ -1,4 +1,4 @@
-/* What the front page, Olink's page and the donation board add to style.css (which is Streamline's site's, unchanged
+/* What the front page and Olink's page add to style.css (which is Streamline's site's, unchanged
    but for its first lines, so the sites stay a matching set). */
 
 /* ---- An app window, as a picture ---- */
@@ -34,8 +34,6 @@
 .app__art img, .app__art .window { transition: transform 520ms var(--ease); }
 .app:hover .app__art img:only-of-type, .app:hover .app__art .window, .app:hover .app__art--phone img { transform: translateY(-8px); }
 
-html:not(.js) .look:not(:has(.seg)) { display: flex; }
-
 /* ---- Olink ---- */
 .stack { padding: 26px 0 40px; max-width: 760px; }
 .stack__logo { display: block; margin-left: -4px; }
@@ -53,32 +51,6 @@ html:not(.js) .look:not(:has(.seg)) { display: flex; }
 .words pre { margin: 10px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: var(--r-field); background: var(--field); font-size: 13px; line-height: 1.6; }
 .words pre code { padding: 0; background: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-/* ---- Donation board: everyone gets a droplet of the same glass ---- */
-.drops { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; padding: 0; margin: 26px 0 14px; }
-.drop {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100px;
-  height: 100px;
-  padding: 12px;
-  border-radius: 50%;
-  text-align: center;
-  font: 700 15px/1.15 var(--name);
-  letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
-  background: radial-gradient(circle at 32% 24%, var(--shine), transparent 34%), radial-gradient(circle at 70% 82%, var(--shine-low), transparent 40%), var(--drop);
-  box-shadow: inset 0 0 0 1px var(--rim), inset 7px 9px 16px -9px var(--rim-lit), inset -6px -8px 14px -9px var(--rim-lit);
-}
-.drop:nth-child(even) { transform: translateY(12px); }
-.drop--empty { opacity: 0.45; }
-.drop--next { color: var(--ink-soft); }
-:root { --drop: rgba(27, 204, 92, 0.07); --shine: rgba(160, 255, 205, 0.26); --shine-low: rgba(40, 210, 110, 0.22); --rim: rgba(140, 255, 190, 0.22); --rim-lit: rgba(170, 255, 210, 0.85); }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="midnight"]) { --drop: rgba(255, 255, 255, 0.35); --shine: #ffffff; --shine-low: rgba(170, 200, 255, 0.5); --rim: rgba(90, 70, 140, 0.20); --rim-lit: rgba(120, 90, 190, 0.45); }
-}
-:root[data-theme="classic"] { --drop: rgba(255, 255, 255, 0.35); --shine: #ffffff; --shine-low: rgba(170, 200, 255, 0.5); --rim: rgba(90, 70, 140, 0.20); --rim-lit: rgba(120, 90, 190, 0.45); }
-
 /* ---- Smaller screens ---- */
 @media (max-width: 800px) {
   .duo { width: min(440px, 92%); padding-bottom: 34px; }
@@ -89,10 +61,6 @@ html:not(.js) .look:not(:has(.seg)) { display: flex; }
 @media (max-width: 480px) {
   .app__art { height: 210px; padding: 26px 22px 0; }
   .app__text { padding: 20px; }
-  .stack .btn, .look > .btn { flex: 1 1 auto; }
+  .stack .btn { flex: 1 1 auto; }
   .views { padding: 10px 10px 20px; }
-  .drops { gap: 10px; }
-  .drop { width: calc((100% - 20px) / 3); max-width: 106px; height: auto; aspect-ratio: 1; font-size: 13px; padding: 8px; }
-  .drop:nth-child(even) { transform: none; }
-  .drop:nth-child(3n + 2) { transform: translateY(10px); }
 }
