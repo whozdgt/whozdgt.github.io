@@ -1,0 +1,98 @@
+/* What the front page, Olink's page and the donation board add to style.css (which is Streamline's site's, unchanged
+   but for its first lines, so the sites stay a matching set). */
+
+/* ---- An app window, as a picture ---- */
+.window { position: relative; border-radius: 14px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -18px rgba(0, 0, 0, 0.55); }
+.window img { width: 100%; height: auto; }
+
+/* ---- Front page: both apps, one leaning on the other ---- */
+.duo { position: relative; flex: none; width: min(500px, 47vw); padding-bottom: 44px; }
+.duo .window { width: 100%; }
+.duo__phone { position: absolute; right: -14px; bottom: 0; width: 31%; filter: var(--phone-shadow); }
+.duo__phone img { width: 100%; height: auto; transform: rotate(10deg); animation: tip 900ms var(--spring) both; }
+.duo-hero { gap: clamp(36px, 6vw, 72px); padding-top: 40px; }
+.duo-hero .hero__text { max-width: 430px; }
+
+.apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; scroll-margin-top: 20px; }
+.app { display: flex; flex-direction: column; }
+.app__art { height: 250px; overflow: hidden; border-radius: var(--r-card) var(--r-card) 0 0; padding: 34px 34px 0; }
+.app__art .window { border-radius: 12px 12px 0 0; }
+.app__art--phone { display: flex; justify-content: center; padding-top: 30px; }
+.app__art--phone img { width: 210px; height: auto; align-self: flex-start; filter: var(--phone-shadow); }
+.app__text { position: relative; display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 22px 24px 24px; border-top: 1px solid var(--line); }
+.app h2 { display: flex; align-items: center; gap: 12px; font: 700 28px/1.1 var(--name); letter-spacing: -0.025em; }
+.app h2 img { border-radius: 10px; }
+.app p { margin-top: 12px; }
+.app p:not(.hint) { color: var(--ink-soft); }
+.app .hint { margin: 8px 0 20px; }
+.app__go { margin-top: auto; }
+/* The whole card opens the page. */
+.app__go::after { content: ""; position: absolute; inset: 0; }
+/* (No shrinking when pressed: a transform would pull that cover in to the button, and the press would miss.) */
+.app .app__go, .app .app__go:active { position: static; transform: none; }
+.app__text { position: static; }
+.app__art img, .app__art .window { transition: transform 520ms var(--ease); }
+.app:hover .app__art img:only-of-type, .app:hover .app__art .window, .app:hover .app__art--phone img { transform: translateY(-8px); }
+
+html:not(.js) .look:not(:has(.seg)) { display: flex; }
+
+/* ---- Olink ---- */
+.stack { padding: 26px 0 40px; max-width: 760px; }
+.stack__logo { display: block; margin-left: -4px; }
+.stack h1 { font: 700 clamp(36px, 5.6vw, 58px)/1.04 var(--name); letter-spacing: -0.03em; margin-top: 18px; }
+.stack .hint { margin-top: 14px; }
+.views { padding: 14px 14px 24px; }
+.window--big { aspect-ratio: 3 / 2; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+.window--big > span { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
+.window--big > .is-on { visibility: visible; opacity: 1; transition: opacity 320ms; }
+.views .tiles { max-width: 520px; margin: 14px auto 0; }
+.views .parts { margin-top: 12px; text-align: center; }
+.views .part p { margin: 0 auto; max-width: 40em; padding-inline: 12px; }
+.words h3 { font-size: 15px; font-weight: 600; margin-top: 22px; }
+.words ol { margin: 8px 0 0; padding-left: 22px; }
+.words pre { margin: 10px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: var(--r-field); background: var(--field); font-size: 13px; line-height: 1.6; }
+.words pre code { padding: 0; background: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* ---- Donation board: everyone gets a droplet of the same glass ---- */
+.drops { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; padding: 0; margin: 26px 0 14px; }
+.drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  padding: 12px;
+  border-radius: 50%;
+  text-align: center;
+  font: 700 15px/1.15 var(--name);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  background: radial-gradient(circle at 32% 24%, var(--shine), transparent 34%), radial-gradient(circle at 70% 82%, var(--shine-low), transparent 40%), var(--drop);
+  box-shadow: inset 0 0 0 1px var(--rim), inset 7px 9px 16px -9px var(--rim-lit), inset -6px -8px 14px -9px var(--rim-lit);
+}
+.drop:nth-child(even) { transform: translateY(12px); }
+.drop--empty { opacity: 0.45; }
+.drop--next { color: var(--ink-soft); }
+:root { --drop: rgba(27, 204, 92, 0.07); --shine: rgba(160, 255, 205, 0.26); --shine-low: rgba(40, 210, 110, 0.22); --rim: rgba(140, 255, 190, 0.22); --rim-lit: rgba(170, 255, 210, 0.85); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="midnight"]) { --drop: rgba(255, 255, 255, 0.35); --shine: #ffffff; --shine-low: rgba(170, 200, 255, 0.5); --rim: rgba(90, 70, 140, 0.20); --rim-lit: rgba(120, 90, 190, 0.45); }
+}
+:root[data-theme="classic"] { --drop: rgba(255, 255, 255, 0.35); --shine: #ffffff; --shine-low: rgba(170, 200, 255, 0.5); --rim: rgba(90, 70, 140, 0.20); --rim-lit: rgba(120, 90, 190, 0.45); }
+
+/* ---- Smaller screens ---- */
+@media (max-width: 800px) {
+  .duo { width: min(440px, 92%); padding-bottom: 34px; }
+  .duo-hero { flex-direction: column; align-items: flex-start; }
+  .duo-hero .hero__text { max-width: 520px; }
+  .apps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .app__art { height: 210px; padding: 26px 22px 0; }
+  .app__text { padding: 20px; }
+  .stack .btn, .look > .btn { flex: 1 1 auto; }
+  .views { padding: 10px 10px 20px; }
+  .drops { gap: 10px; }
+  .drop { width: calc((100% - 20px) / 3); max-width: 106px; height: auto; aspect-ratio: 1; font-size: 13px; padding: 8px; }
+  .drop:nth-child(even) { transform: none; }
+  .drop:nth-child(3n + 2) { transform: translateY(10px); }
+}
