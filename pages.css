@@ -40,12 +40,18 @@
 .stack h1 { font: 700 clamp(36px, 5.6vw, 58px)/1.04 var(--name); letter-spacing: -0.03em; margin-top: 18px; }
 .stack .hint { margin-top: 14px; }
 .views { padding: 14px 14px 24px; }
+.views > .skip { top: 14px; left: 14px; opacity: 0; pointer-events: none; }
+.views > .skip:focus { opacity: 1; pointer-events: auto; }
+.views__head { padding: 8px 10px 16px; }
 .window--big { aspect-ratio: 3 / 2; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
-.window--big > span { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
-.window--big > .is-on { visibility: visible; opacity: 1; transition: opacity 320ms; }
-.views .tiles { max-width: 520px; margin: 14px auto 0; }
-.views .parts { margin-top: 12px; text-align: center; }
-.views .part p { margin: 0 auto; max-width: 40em; padding-inline: 12px; }
+/* Olink itself (olink/app/) fades in over its picture. */
+.window--big iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 320ms; }
+.window--big.is-live iframe { opacity: 1; }
+.bar { transition: transform 420ms var(--ease), opacity 260ms, visibility 0s; }
+.bar.is-away { transform: translate(-50%, 24px) scale(0.94); opacity: 0; visibility: hidden; transition-delay: 0s, 0s, 260ms; }
+.views .parts { margin-top: 18px; text-align: center; }
+.views .part p { margin: 0 auto; max-width: 40em; padding-inline: 12px; text-wrap: balance; }
+html:not(.js) :is(.views__head, .part--live) { display: none; }
 .words h3 { font-size: 15px; font-weight: 600; margin-top: 22px; }
 .words ol { margin: 8px 0 0; padding-left: 22px; }
 .words pre { margin: 10px 0 0; padding: 14px 16px; overflow-x: auto; border-radius: var(--r-field); background: var(--field); font-size: 13px; line-height: 1.6; }
@@ -63,4 +69,9 @@
   .app__text { padding: 20px; }
   .stack .btn { flex: 1 1 auto; }
   .views { padding: 10px 10px 20px; }
+}
+@media (max-width: 700px) {
+  /* Too narrow for a computer's window: Olink gets a tall one instead, which its picture wouldn't match. */
+  .js .window--big { aspect-ratio: auto; height: clamp(480px, 74vh, 640px); height: clamp(480px, 74svh, 640px); }
+  .js .window--big > img { visibility: hidden; }
 }

@@ -1,0 +1,221 @@
+/* What the try-out on the web page adds to Olink's own styles: the pretend phone, windows and pop-ups,
+   and a layout for screens narrower than Olink's window ever gets. */
+
+/* Dragging moves things here; it never selects words. */
+body { user-select: none; -webkit-user-select: none; }
+:is(input, textarea) { user-select: text; -webkit-user-select: text; }
+.drop { z-index: 8000; }
+
+/* Nothing pops up, and the wheel moves the page, until somebody uses it. */
+.quiet #toast { display: none !important; }
+.main { scrollbar-gutter: stable; }
+.asleep .main { overflow: hidden; }
+#qr { cursor: pointer; }
+#qr:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#addr::after { content: "Here, press the code to pretend to scan it."; display: block; margin-top: 4px; }
+
+/* ---- Windows ---- */
+.win {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 12px);
+  max-height: calc(100vh - 12px);
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.55);
+  animation: win-in 320ms var(--spring);
+}
+.win:focus { outline: none; }
+@keyframes win-in { from { transform: scale(0.92) translateY(14px); opacity: 0; } }
+:is(.win, .pop).is-going { opacity: 0; transform: scale(0.96); transition: opacity 160ms, transform 160ms; pointer-events: none; }
+.win__bar { flex: none; display: flex; align-items: center; justify-content: center; position: relative; height: 38px; font-size: 13px; font-weight: 600; cursor: grab; touch-action: none; }
+.win__bar:active { cursor: grabbing; }
+.win__close { position: absolute; right: 5px; top: 4px; width: 30px; height: 30px; padding: 0 0 2px; border: 0; border-radius: 50%; background: transparent; color: inherit; font: 400 20px/1 var(--font-sans); cursor: pointer; }
+.win__close:hover { background: var(--hi-sel); }
+
+.win--files { width: 330px; }
+.files { list-style: none; margin: 0; padding: 4px 8px 10px; overflow-y: auto; }
+.file { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; }
+button.file { cursor: pointer; }
+button.file:hover { background: var(--hi-hover); }
+.file__kind { flex: none; display: grid; place-items: center; width: 40px; height: 34px; border-radius: 8px; background: var(--chip-fill); font-size: 11px; font-weight: 600; }
+
+.pops { position: fixed; z-index: 9000; top: 14px; right: 14px; display: grid; gap: 8px; width: min(310px, calc(100vw - 28px)); }
+/* Not over the phone's title bar. */
+body:has(.win--phone) .pops { right: auto; left: 14px; }
+.pop { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--glass-line); border-radius: 16px; background: var(--surface); box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.5); cursor: pointer; animation: pop-in 420ms var(--spring); }
+@keyframes pop-in { from { transform: translateX(40px); opacity: 0; } }
+.pop__icon { flex: none; width: 36px; height: 36px; }
+.pop__text { min-width: 0; font-size: 13px; line-height: 1.4; }
+.pop__text > * { display: block; overflow-wrap: anywhere; }
+.pop__text > span { color: var(--ink-soft); }
+
+/* ---- The phone: its own colours, whatever Olink wears ---- */
+.phone { display: flex; flex-direction: column; min-height: 0; }
+.phone__glass {
+  --p-ink: #f3f6f5;
+  --p-soft: #a4aeab;
+  --p-card: #1d2422;
+  --p-line: #2c3532;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 262px;
+  height: min(540px, calc(100vh - 92px));
+  background: #0d1110;
+  color: var(--p-ink);
+  color-scheme: dark;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.phone__glass[data-view="home"], .phone__glass[data-view="recents"] { background: url("/assets/glass-midnight-tall.webp") center / cover; }
+.phone__glass :focus-visible { outline-color: var(--p-ink); }
+.phone__status { flex: none; display: flex; justify-content: space-between; padding: 7px 16px 4px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.phone__screen { flex: 1; min-height: 0; display: flex; }
+.phone__keys { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); }
+.phone__keys button { height: 40px; border: 0; background: transparent; color: inherit; font-size: 17px; cursor: pointer; }
+.phone__keys button:hover { background: var(--hi-hover); }
+.phone__glass button { font: inherit; color: inherit; cursor: pointer; }
+
+.phone__ask { position: absolute; inset: auto 8px 8px; padding: 16px; border-radius: 20px; background: #26302d; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5); animation: ask-in 420ms var(--spring); }
+.phone__ask > strong, .phone__ask > span { display: block; overflow-wrap: anywhere; }
+.phone__ask > span { color: var(--p-soft); }
+@keyframes ask-in { from { transform: translateY(60px); opacity: 0; } }
+
+.ph { flex: 1; min-width: 0; display: flex; flex-direction: column; animation: page-in 200ms var(--ease); }
+.ph__title { flex: none; padding: 10px 16px 8px; font-size: 21px; font-weight: 650; letter-spacing: -0.02em; }
+.ph__body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 16px; scrollbar-width: none; }
+.ph__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 9px 0; border-top: 1px solid var(--p-line); }
+.ph__title + .ph__body > .ph__row:first-child { border-top: 0; }
+.ph__row > div > * { display: block; }
+.ph__row span { font-size: 12px; color: var(--p-soft); }
+.ph__row--tall { flex-direction: column; align-items: stretch; gap: 4px; }
+.ph__row--tall > div { display: flex; justify-content: space-between; }
+.ph__row input[type="range"] { width: 100%; height: 26px; margin: 0; accent-color: #3ddb7c; cursor: pointer; }
+.ph__switch { appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0; border-radius: 13px; background: #3a4541; cursor: pointer; transition: background-color 200ms; }
+.ph__switch::before { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; transition: transform 300ms var(--spring); }
+.ph__switch:checked { background: #22b45a; }
+.ph__switch:checked::before { transform: translateX(18px); }
+.ph__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.phone__glass .ph__btn { flex: 1 1 auto; height: 38px; padding: 0 14px; border: 0; border-radius: 19px; background: #33403b; font-weight: 600; font-size: 13px; }
+.phone__glass .ph__btn--main { background: #22b45a; color: #04130a; }
+.ph__btn:hover { filter: brightness(1.15); }
+.ph__btn:disabled { opacity: 0.5; cursor: default; }
+
+.ph--home { justify-content: space-between; padding: 0 10px 12px; }
+.ph__clock { padding: 26px 8px 0; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5); }
+.ph__clock > * { display: block; }
+.ph__clock strong { font: 700 48px/1 "Phone Name", Helvetica, Arial, sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.ph__clock span { margin-top: 6px; font-weight: 500; }
+.ph__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 2px; margin-top: auto; }
+.phone__glass .ph__app { display: grid; justify-items: center; gap: 5px; padding: 4px 0; border: 0; background: none; font-size: 11px; font-weight: 500; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+.ph__app img { width: 44px; height: 44px; transition: transform 260ms var(--spring); }
+.ph__app:hover img { transform: scale(1.07); }
+.ph__app:active img { transform: scale(0.92); }
+.ph__dock { margin-top: 14px; padding: 9px 4px; border-radius: 24px; background: rgba(8, 20, 14, 0.55); }
+.ph__dock span { display: none; }
+.phone__glass .ph__card { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 8px; padding: 14px; border: 0; border-radius: 18px; background: rgba(20, 30, 26, 0.82); font-size: 14px; font-weight: 600; text-align: left; }
+.ph__card img { width: 34px; height: 34px; }
+
+.chat { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; padding: 4px 14px 10px; scrollbar-width: none; }
+.chat::before { content: ""; margin-top: auto; }
+.chat p { max-width: 82%; padding: 8px 12px; border-radius: 16px 16px 16px 5px; background: var(--p-card); overflow-wrap: anywhere; animation: pop-up 300ms var(--spring); }
+.chat .chat__me { align-self: flex-end; border-radius: 16px 16px 5px 16px; background: #0f8f5f; }
+@keyframes pop-up { from { transform: translateY(10px); opacity: 0; } }
+.chat__quick { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 8px; }
+.phone__glass .chat__quick button { padding: 6px 12px; border: 1px solid #2fd18b; border-radius: 16px; background: transparent; font-size: 12px; font-weight: 500; }
+.chat__quick button:hover { background: rgba(47, 209, 139, 0.18); }
+.chat__write { flex: none; display: flex; gap: 6px; margin: 0; padding: 8px 12px 12px; }
+.chat__write input { flex: 1; min-width: 0; height: 38px; padding: 0 14px; border: 0; border-radius: 19px; background: var(--p-card); color: inherit; font: inherit; }
+.phone__glass .chat__write button { flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #0f8f5f; font-size: 17px; font-weight: 700; }
+
+.ph--tune { align-items: center; justify-content: center; gap: 18px; padding: 16px 24px; }
+.tune__art { width: min(100%, 34vh); max-width: 190px; aspect-ratio: 1; border-radius: 26px; transform: scale(0.92); transition: transform 500ms var(--spring); }
+.tune__art.is-playing { transform: none; }
+.tune__name { text-align: center; }
+.tune__name > * { display: block; }
+.tune__name strong { font-size: 19px; }
+.tune__name span { color: var(--p-soft); }
+.tune__line { width: 100%; height: 4px; border-radius: 2px; background: var(--p-line); overflow: hidden; }
+.tune__line i { display: block; height: 100%; background: #ff7a59; }
+.tune__keys { display: flex; align-items: center; gap: 18px; }
+.phone__glass .tune__keys button { width: 42px; height: 42px; border: 0; border-radius: 50%; background: transparent; font-size: 26px; line-height: 1; }
+.phone__glass .tune__keys .tune__play { width: 58px; height: 58px; background: #ff7a59; color: #2a0a05; font-size: 18px; }
+
+.ph--web .web__bar { flex: none; margin: 6px 12px 0; padding: 8px 14px; border-radius: 18px; background: var(--p-card); font-size: 12px; text-align: center; }
+.ph--web .ph__body { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 20px; }
+.ph--web h2 { font: 700 27px/1.05 "Phone Name", Helvetica, Arial, sans-serif; letter-spacing: -0.03em; color: #1bcc5c; }
+.ph--web p { color: var(--p-soft); }
+.ph--web img { width: 76px; margin-top: 8px; }
+
+.ph--cam { background: #000000; }
+.cam__see { flex: 1; min-height: 0; width: 100%; object-fit: cover; }
+.cam__keys { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 20px; }
+.phone__glass .cam__last { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: none; }
+.cam__last img { display: block; width: 100%; height: 100%; }
+.phone__glass .cam__snap { width: 58px; height: 58px; border: 4px solid #000000; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 3px #ffffff; transition: transform 200ms var(--spring); }
+.cam__snap:active { transform: scale(0.86); }
+
+.watch { display: block; margin: 22px 0 4px; font: 700 50px/1 "Phone Name", Helvetica, Arial, sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.watch + p { margin-bottom: 16px; color: var(--p-soft); }
+
+.mail { padding: 10px 0; }
+.mail + .mail { border-top: 1px solid var(--p-line); }
+.mail summary { list-style: none; cursor: pointer; }
+.mail summary::-webkit-details-marker { display: none; }
+.mail summary > * { display: block; }
+.mail summary > span { font-size: 12px; color: var(--p-soft); }
+.mail p { margin-top: 8px; }
+
+.ph--map { position: relative; }
+.map { flex: 1; min-height: 0; overflow: auto; cursor: grab; scrollbar-width: none; }
+.map:active { cursor: grabbing; }
+.map__land { position: relative; width: 600px; height: 700px; }
+.map__land img { display: block; pointer-events: none; }
+.map__here { position: absolute; left: 292px; top: 352px; width: 20px; height: 20px; border: 4px solid #ffffff; border-radius: 50%; background: #2f7bff; box-shadow: 0 0 0 10px rgba(47, 123, 255, 0.2); }
+.map__tip { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 6px 14px; border-radius: 16px; background: rgba(13, 17, 16, 0.85); font-size: 12px; white-space: nowrap; pointer-events: none; }
+
+.note { flex: 1; min-height: 0; width: 100%; padding: 4px 16px 16px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; line-height: 1.6; resize: none; }
+.note:focus { outline: none; }
+
+.pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-inline: -8px; }
+.phone__glass .pics button { padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: none; aspect-ratio: 1; }
+.pics img { display: block; width: 100%; height: 100%; }
+.pic { display: block; width: 100%; aspect-ratio: 1; border-radius: 18px; }
+
+/* ---- On a phone, where the window is narrower than it can be on a computer ---- */
+@media (max-width: 600px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .brand { flex: none; }
+  .nav, .toast { width: max-content; }
+  .top { padding: 12px 14px 8px; }
+  .main { padding-inline: 12px; scrollbar-gutter: auto; }
+  .hero { flex-direction: column; gap: 14px; padding: 0 0 22px; text-align: center; }
+  .hero__art { height: 176px; }
+  .hero__art.sk { width: 101px; }
+  .hero__name { font-size: 34px; }
+  .hero__actions { justify-content: center; margin-top: 14px; }
+  .pane { padding: 18px 16px; }
+  .section__head { flex-wrap: wrap; gap: 10px 16px; }
+  .input--search { width: 100%; }
+  .apps__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .row:has(.seg), .row:has(#pc-name) { flex-wrap: wrap; gap: 8px; padding-block: 12px; }
+  .row:has(.seg) > .row__text, .row:has(#pc-name) > .row__text { flex: 1 0 100%; }
+  .seg { width: 100%; }
+  .seg label { flex: 1 1 auto; text-align: center; }
+  .seg label > span { padding-inline: 6px; }
+  #pc-name { width: 100%; }
+  .pair { justify-content: center; }
+  .nav__item { padding-inline: 13px; }
+  .nav { bottom: 12px; }
+  .transfer__name { white-space: normal; }
+  .dialog__body { padding: 18px; }
+  .swatches { gap: 2px; }
+}
+/* Bigger letters while typing on a touch screen stop iPhones zooming in. */
+@media (pointer: coarse) { :is(.input, .chat__write input, .note) { font-size: 16px !important; } }
